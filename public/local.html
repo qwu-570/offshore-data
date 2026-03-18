@@ -1,0 +1,533 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Linked Offshore Data Search</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Linked Offshore Data Search</h1>
+      <nav>
+        <a href="/">Home</a>
+        <a href="icij.html">ICIJ API Search</a>
+        <a class="active" href="local.html">Linked Officer Search</a>
+        <a href="tabular.html">Tabular Data</a>
+      </nav>
+      <p class="intro1">
+        This page allows users to search registered officers by name, and it
+        searches locally indexed CSV data for faster filtering and repeatable
+        results without hitting external APIs.
+      </p>
+      <ol class="intro2">
+        <li>Search officers by name, e.g. John;</li>
+        <li>
+          Change the country code if needed, or simply hit Enter key to
+          including all countries;
+        </li>
+        <li>Officers with matching names should load;</li>
+        <li>
+          Click any of the matching officers to see their related companies;
+        </li>
+        <li>Related companies should load;</li>
+        <li>Click any of the related companies to see its details;</li>
+        <li>You can also query by officer ID or company ID, if known.</li>
+      </ol>
+    </header>
+
+    <main>
+      <section class="name_search_results officer_box">
+        <h2>Officer Name Search</h2>
+        <div class="list officer_row">
+          <input
+            id="officerName"
+            class="tall_input"
+            type="text"
+            placeholder="Officer name (contains match)"
+          />
+          <select id="officerCountryCode">
+            <option value="" selected>Country (Any)</option>
+            <option value="ABW">ABW</option>
+            <option value="AGO">AGO</option>
+            <option value="AIA">AIA</option>
+            <option value="ALB">ALB</option>
+            <option value="AND">AND</option>
+            <option value="ARE">ARE</option>
+            <option value="ARG">ARG</option>
+            <option value="ARM">ARM</option>
+            <option value="ASM">ASM</option>
+            <option value="ATG">ATG</option>
+            <option value="AUS">AUS</option>
+            <option value="AUT">AUT</option>
+            <option value="AZE">AZE</option>
+            <option value="BEL">BEL</option>
+            <option value="BEN">BEN</option>
+            <option value="BFA">BFA</option>
+            <option value="BGD">BGD</option>
+            <option value="BGR">BGR</option>
+            <option value="BHR">BHR</option>
+            <option value="BHS">BHS</option>
+            <option value="BIH">BIH</option>
+            <option value="BLR">BLR</option>
+            <option value="BLZ">BLZ</option>
+            <option value="BMU">BMU</option>
+            <option value="BOL">BOL</option>
+            <option value="BRA">BRA</option>
+            <option value="BRB">BRB</option>
+            <option value="BRN">BRN</option>
+            <option value="BWA">BWA</option>
+            <option value="CAF">CAF</option>
+            <option value="CAN">CAN</option>
+            <option value="CHE">CHE</option>
+            <option value="CHL">CHL</option>
+            <option value="CHN">CHN</option>
+            <option value="CIV">CIV</option>
+            <option value="CMR">CMR</option>
+            <option value="COD">COD</option>
+            <option value="COK">COK</option>
+            <option value="COL">COL</option>
+            <option value="CPV">CPV</option>
+            <option value="CRI">CRI</option>
+            <option value="CUB">CUB</option>
+            <option value="CUW">CUW</option>
+            <option value="CYM">CYM</option>
+            <option value="CYP">CYP</option>
+            <option value="CZE">CZE</option>
+            <option value="DEU">DEU</option>
+            <option value="DJI">DJI</option>
+            <option value="DMA">DMA</option>
+            <option value="DNK">DNK</option>
+            <option value="DOM">DOM</option>
+            <option value="DZA">DZA</option>
+            <option value="ECU">ECU</option>
+            <option value="EGY">EGY</option>
+            <option value="ESP">ESP</option>
+            <option value="EST">EST</option>
+            <option value="ETH">ETH</option>
+            <option value="FIN">FIN</option>
+            <option value="FJI">FJI</option>
+            <option value="FRA">FRA</option>
+            <option value="GAB">GAB</option>
+            <option value="GBR">GBR</option>
+            <option value="GEO">GEO</option>
+            <option value="GGY">GGY</option>
+            <option value="GHA">GHA</option>
+            <option value="GIB">GIB</option>
+            <option value="GIN">GIN</option>
+            <option value="GMB">GMB</option>
+            <option value="GNB">GNB</option>
+            <option value="GNQ">GNQ</option>
+            <option value="GRC">GRC</option>
+            <option value="GRD">GRD</option>
+            <option value="GTM">GTM</option>
+            <option value="GUM">GUM</option>
+            <option value="GUY">GUY</option>
+            <option value="HKG">HKG</option>
+            <option value="HND">HND</option>
+            <option value="HRV">HRV</option>
+            <option value="HTI">HTI</option>
+            <option value="HUN">HUN</option>
+            <option value="IDN">IDN</option>
+            <option value="IMN">IMN</option>
+            <option value="IND">IND</option>
+            <option value="IRL">IRL</option>
+            <option value="IRN">IRN</option>
+            <option value="IRQ">IRQ</option>
+            <option value="ISL">ISL</option>
+            <option value="ISR">ISR</option>
+            <option value="ITA">ITA</option>
+            <option value="JAM">JAM</option>
+            <option value="JEY">JEY</option>
+            <option value="JOR">JOR</option>
+            <option value="JPN">JPN</option>
+            <option value="KAZ">KAZ</option>
+            <option value="KEN">KEN</option>
+            <option value="KGZ">KGZ</option>
+            <option value="KHM">KHM</option>
+            <option value="KNA">KNA</option>
+            <option value="KOR">KOR</option>
+            <option value="KWT">KWT</option>
+            <option value="LAO">LAO</option>
+            <option value="LBN">LBN</option>
+            <option value="LBR">LBR</option>
+            <option value="LBY">LBY</option>
+            <option value="LCA">LCA</option>
+            <option value="LIE">LIE</option>
+            <option value="LKA">LKA</option>
+            <option value="LTU">LTU</option>
+            <option value="LUX">LUX</option>
+            <option value="LVA">LVA</option>
+            <option value="MAC">MAC</option>
+            <option value="MAF">MAF</option>
+            <option value="MAR">MAR</option>
+            <option value="MCO">MCO</option>
+            <option value="MDA">MDA</option>
+            <option value="MDG">MDG</option>
+            <option value="MDV">MDV</option>
+            <option value="MEX">MEX</option>
+            <option value="MHL">MHL</option>
+            <option value="MKD">MKD</option>
+            <option value="MLI">MLI</option>
+            <option value="MLT">MLT</option>
+            <option value="MMR">MMR</option>
+            <option value="MNE">MNE</option>
+            <option value="MNG">MNG</option>
+            <option value="MOZ">MOZ</option>
+            <option value="MTQ">MTQ</option>
+            <option value="MUS">MUS</option>
+            <option value="MWI">MWI</option>
+            <option value="MYS">MYS</option>
+            <option value="NAM">NAM</option>
+            <option value="NER">NER</option>
+            <option value="NGA">NGA</option>
+            <option value="NIC">NIC</option>
+            <option value="NIU">NIU</option>
+            <option value="NLD">NLD</option>
+            <option value="NOR">NOR</option>
+            <option value="NPL">NPL</option>
+            <option value="NRU">NRU</option>
+            <option value="NZL">NZL</option>
+            <option value="OMN">OMN</option>
+            <option value="PAK">PAK</option>
+            <option value="PAN">PAN</option>
+            <option value="PER">PER</option>
+            <option value="PHL">PHL</option>
+            <option value="PNG">PNG</option>
+            <option value="POL">POL</option>
+            <option value="PRI">PRI</option>
+            <option value="PRT">PRT</option>
+            <option value="PRY">PRY</option>
+            <option value="PSE">PSE</option>
+            <option value="QAT">QAT</option>
+            <option value="REU">REU</option>
+            <option value="ROU">ROU</option>
+            <option value="RUS">RUS</option>
+            <option value="RWA">RWA</option>
+            <option value="SAU">SAU</option>
+            <option value="SDN">SDN</option>
+            <option value="SEN">SEN</option>
+            <option value="SGP">SGP</option>
+            <option value="SLB">SLB</option>
+            <option value="SLE">SLE</option>
+            <option value="SLV">SLV</option>
+            <option value="SMR">SMR</option>
+            <option value="SOM">SOM</option>
+            <option value="SRB">SRB</option>
+            <option value="SUR">SUR</option>
+            <option value="SVK">SVK</option>
+            <option value="SVN">SVN</option>
+            <option value="SWE">SWE</option>
+            <option value="SWZ">SWZ</option>
+            <option value="SXM">SXM</option>
+            <option value="SYC">SYC</option>
+            <option value="SYR">SYR</option>
+            <option value="TCA">TCA</option>
+            <option value="TCD">TCD</option>
+            <option value="TGO">TGO</option>
+            <option value="THA">THA</option>
+            <option value="TJK">TJK</option>
+            <option value="TKM">TKM</option>
+            <option value="TTO">TTO</option>
+            <option value="TUN">TUN</option>
+            <option value="TUR">TUR</option>
+            <option value="TWN">TWN</option>
+            <option value="TZA">TZA</option>
+            <option value="UGA">UGA</option>
+            <option value="UKR">UKR</option>
+            <option value="URY">URY</option>
+            <option value="USA">USA</option>
+            <option value="UZB">UZB</option>
+            <option value="VCT">VCT</option>
+            <option value="VEN">VEN</option>
+            <option value="VGB">VGB</option>
+            <option value="VIR">VIR</option>
+            <option value="VNM">VNM</option>
+            <option value="VUT">VUT</option>
+            <option value="WSM">WSM</option>
+            <option value="YEM">YEM</option>
+            <option value="ZAF">ZAF</option>
+            <option value="ZMB">ZMB</option>
+            <option value="ZWE">ZWE</option>
+          </select>
+          <div>
+            <button id="officerSearchBtn" class="primary">
+              Search Officers
+            </button>
+            <button id="officerResetBtn" class="secondary">Reset</button>
+            <span id="officerCount" class="status">0 results</span>
+          </div>
+        </div>
+        <div id="officerResults" class="list scroll_10"></div>
+      </section>
+      <section id="csvSearchSection" class="id_search_toolbar">
+        <input id="csvOfficerId" type="text" placeholder="Officer ID" />
+        <input
+          id="csvCompanyId"
+          class="tall_input"
+          type="text"
+          placeholder="Company ID"
+        />
+        <select id="csvCountryCode">
+          <option value="" selected>Country (Any)</option>
+          <option value="ABW">ABW</option>
+          <option value="AGO">AGO</option>
+          <option value="AIA">AIA</option>
+          <option value="ALB">ALB</option>
+          <option value="AND">AND</option>
+          <option value="ARE">ARE</option>
+          <option value="ARG">ARG</option>
+          <option value="ARM">ARM</option>
+          <option value="ASM">ASM</option>
+          <option value="ATG">ATG</option>
+          <option value="AUS">AUS</option>
+          <option value="AUT">AUT</option>
+          <option value="AZE">AZE</option>
+          <option value="BEL">BEL</option>
+          <option value="BEN">BEN</option>
+          <option value="BFA">BFA</option>
+          <option value="BGD">BGD</option>
+          <option value="BGR">BGR</option>
+          <option value="BHR">BHR</option>
+          <option value="BHS">BHS</option>
+          <option value="BIH">BIH</option>
+          <option value="BLR">BLR</option>
+          <option value="BLZ">BLZ</option>
+          <option value="BMU">BMU</option>
+          <option value="BOL">BOL</option>
+          <option value="BRA">BRA</option>
+          <option value="BRB">BRB</option>
+          <option value="BRN">BRN</option>
+          <option value="BWA">BWA</option>
+          <option value="CAF">CAF</option>
+          <option value="CAN">CAN</option>
+          <option value="CHE">CHE</option>
+          <option value="CHL">CHL</option>
+          <option value="CHN">CHN</option>
+          <option value="CIV">CIV</option>
+          <option value="CMR">CMR</option>
+          <option value="COD">COD</option>
+          <option value="COK">COK</option>
+          <option value="COL">COL</option>
+          <option value="CPV">CPV</option>
+          <option value="CRI">CRI</option>
+          <option value="CUB">CUB</option>
+          <option value="CUW">CUW</option>
+          <option value="CYM">CYM</option>
+          <option value="CYP">CYP</option>
+          <option value="CZE">CZE</option>
+          <option value="DEU">DEU</option>
+          <option value="DJI">DJI</option>
+          <option value="DMA">DMA</option>
+          <option value="DNK">DNK</option>
+          <option value="DOM">DOM</option>
+          <option value="DZA">DZA</option>
+          <option value="ECU">ECU</option>
+          <option value="EGY">EGY</option>
+          <option value="ESP">ESP</option>
+          <option value="EST">EST</option>
+          <option value="ETH">ETH</option>
+          <option value="FIN">FIN</option>
+          <option value="FJI">FJI</option>
+          <option value="FRA">FRA</option>
+          <option value="GAB">GAB</option>
+          <option value="GBR">GBR</option>
+          <option value="GEO">GEO</option>
+          <option value="GGY">GGY</option>
+          <option value="GHA">GHA</option>
+          <option value="GIB">GIB</option>
+          <option value="GIN">GIN</option>
+          <option value="GMB">GMB</option>
+          <option value="GNB">GNB</option>
+          <option value="GNQ">GNQ</option>
+          <option value="GRC">GRC</option>
+          <option value="GRD">GRD</option>
+          <option value="GTM">GTM</option>
+          <option value="GUM">GUM</option>
+          <option value="GUY">GUY</option>
+          <option value="HKG">HKG</option>
+          <option value="HND">HND</option>
+          <option value="HRV">HRV</option>
+          <option value="HTI">HTI</option>
+          <option value="HUN">HUN</option>
+          <option value="IDN">IDN</option>
+          <option value="IMN">IMN</option>
+          <option value="IND">IND</option>
+          <option value="IRL">IRL</option>
+          <option value="IRN">IRN</option>
+          <option value="IRQ">IRQ</option>
+          <option value="ISL">ISL</option>
+          <option value="ISR">ISR</option>
+          <option value="ITA">ITA</option>
+          <option value="JAM">JAM</option>
+          <option value="JEY">JEY</option>
+          <option value="JOR">JOR</option>
+          <option value="JPN">JPN</option>
+          <option value="KAZ">KAZ</option>
+          <option value="KEN">KEN</option>
+          <option value="KGZ">KGZ</option>
+          <option value="KHM">KHM</option>
+          <option value="KNA">KNA</option>
+          <option value="KOR">KOR</option>
+          <option value="KWT">KWT</option>
+          <option value="LAO">LAO</option>
+          <option value="LBN">LBN</option>
+          <option value="LBR">LBR</option>
+          <option value="LBY">LBY</option>
+          <option value="LCA">LCA</option>
+          <option value="LIE">LIE</option>
+          <option value="LKA">LKA</option>
+          <option value="LTU">LTU</option>
+          <option value="LUX">LUX</option>
+          <option value="LVA">LVA</option>
+          <option value="MAC">MAC</option>
+          <option value="MAF">MAF</option>
+          <option value="MAR">MAR</option>
+          <option value="MCO">MCO</option>
+          <option value="MDA">MDA</option>
+          <option value="MDG">MDG</option>
+          <option value="MDV">MDV</option>
+          <option value="MEX">MEX</option>
+          <option value="MHL">MHL</option>
+          <option value="MKD">MKD</option>
+          <option value="MLI">MLI</option>
+          <option value="MLT">MLT</option>
+          <option value="MMR">MMR</option>
+          <option value="MNE">MNE</option>
+          <option value="MNG">MNG</option>
+          <option value="MOZ">MOZ</option>
+          <option value="MTQ">MTQ</option>
+          <option value="MUS">MUS</option>
+          <option value="MWI">MWI</option>
+          <option value="MYS">MYS</option>
+          <option value="NAM">NAM</option>
+          <option value="NER">NER</option>
+          <option value="NGA">NGA</option>
+          <option value="NIC">NIC</option>
+          <option value="NIU">NIU</option>
+          <option value="NLD">NLD</option>
+          <option value="NOR">NOR</option>
+          <option value="NPL">NPL</option>
+          <option value="NRU">NRU</option>
+          <option value="NZL">NZL</option>
+          <option value="OMN">OMN</option>
+          <option value="PAK">PAK</option>
+          <option value="PAN">PAN</option>
+          <option value="PER">PER</option>
+          <option value="PHL">PHL</option>
+          <option value="PNG">PNG</option>
+          <option value="POL">POL</option>
+          <option value="PRI">PRI</option>
+          <option value="PRT">PRT</option>
+          <option value="PRY">PRY</option>
+          <option value="PSE">PSE</option>
+          <option value="QAT">QAT</option>
+          <option value="REU">REU</option>
+          <option value="ROU">ROU</option>
+          <option value="RUS">RUS</option>
+          <option value="RWA">RWA</option>
+          <option value="SAU">SAU</option>
+          <option value="SDN">SDN</option>
+          <option value="SEN">SEN</option>
+          <option value="SGP">SGP</option>
+          <option value="SLB">SLB</option>
+          <option value="SLE">SLE</option>
+          <option value="SLV">SLV</option>
+          <option value="SMR">SMR</option>
+          <option value="SOM">SOM</option>
+          <option value="SRB">SRB</option>
+          <option value="SUR">SUR</option>
+          <option value="SVK">SVK</option>
+          <option value="SVN">SVN</option>
+          <option value="SWE">SWE</option>
+          <option value="SWZ">SWZ</option>
+          <option value="SXM">SXM</option>
+          <option value="SYC">SYC</option>
+          <option value="SYR">SYR</option>
+          <option value="TCA">TCA</option>
+          <option value="TCD">TCD</option>
+          <option value="TGO">TGO</option>
+          <option value="THA">THA</option>
+          <option value="TJK">TJK</option>
+          <option value="TKM">TKM</option>
+          <option value="TTO">TTO</option>
+          <option value="TUN">TUN</option>
+          <option value="TUR">TUR</option>
+          <option value="TWN">TWN</option>
+          <option value="TZA">TZA</option>
+          <option value="UGA">UGA</option>
+          <option value="UKR">UKR</option>
+          <option value="URY">URY</option>
+          <option value="USA">USA</option>
+          <option value="UZB">UZB</option>
+          <option value="VCT">VCT</option>
+          <option value="VEN">VEN</option>
+          <option value="VGB">VGB</option>
+          <option value="VIR">VIR</option>
+          <option value="VNM">VNM</option>
+          <option value="VUT">VUT</option>
+          <option value="WSM">WSM</option>
+          <option value="YEM">YEM</option>
+          <option value="ZAF">ZAF</option>
+          <option value="ZMB">ZMB</option>
+          <option value="ZWE">ZWE</option>
+        </select>
+        <input id="csvYear" type="text" placeholder="Year (e.g., 2001)" />
+        <select id="csvRelType">
+          <option value="" selected>Relation Type (Any)</option>
+          <option value="director">Director</option>
+          <option value="shareholder">Shareholder</option>
+          <option value="beneficial_owner">Beneficial Owner</option>
+          <option value="officer">Officer</option>
+          <option value="other">Other</option>
+        </select>
+        <button id="csvSearchBtn">Search CSV</button>
+        <button id="csvResetBtn" class="secondary">Reset CSV</button>
+        <span class="status" id="status">Ready.</span>
+      </section>
+      <section id="csvResultsSection" class="name_search_results officer_box">
+        <h2>Related Companies</h2>
+        <div class="status" id="csvCount">0 results</div>
+        <div id="csvResults" class="list scroll_10"></div>
+      </section>
+
+      <section
+        id="companySearchSection"
+        class="related_company_search officer_box"
+      >
+        <h2>Related Company Search</h2>
+        <div class="list">
+          <input
+            id="companySearchId"
+            class="tall_input"
+            type="text"
+            placeholder="Company ID"
+          />
+          <div>
+            <button id="companySearchBtn" class="primary">
+              Search Company
+            </button>
+            <button id="companyResetBtn" class="secondary">Reset</button>
+          </div>
+        </div>
+        <div id="companyResults" class="list results_gap"></div>
+      </section>
+    </main>
+    <footer>
+      <div class="sponsors">
+        <span class="logo-pill">Sponsor One</span>
+        <span class="logo-pill">Sponsor Two</span>
+        <span class="logo-pill">Sponsor Three</span>
+      </div>
+      Aggregated data from the ICIJ Offshore Leaks Database. See
+      <a
+        href="https://offshoreleaks.icij.org/pages/database"
+        target="_blank"
+        rel="noreferrer"
+        >source</a
+      >
+      for license and attribution.
+    </footer>
+    <script src="/local.js"></script>
+  </body>
+</html>

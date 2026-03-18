@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Offshore Leaks Explorer</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Offshore Leaks Explorer</h1>
+      <nav>
+        <a href="icij.html">ICIJ API Search</a>
+        <a href="local.html">Linked Officer Search</a>
+        <a href="tabular.html">Country Level Data</a>
+      </nav>
+
+      <p class="intro1">
+        This site combines public ICIJ data with local CSV extracts and
+        aggregated country-level data so you can explore offshore entities,
+        officers, and relationships from multiple angles.
+      </p>
+    </header>
+
+    <main>
+      <section class="name_search_results">
+        <h2>Choose a data source to explore:</h2>
+        <div class="list">
+          <a class="card" href="icij.html">
+            <h3>ICIJ API Search</h3>
+            <div class="meta">
+              Search the public ICIJ API for entities and officers.
+            </div>
+          </a>
+          <a class="card" href="local.html">
+            <h3>Linked Officer Search</h3>
+            <div class="meta">Query entities linked to an officer by name.</div>
+          </a>
+          <a class="card" href="tabular.html">
+            <h3>Aggregated Country-level Data</h3>
+            <div class="meta">
+              View linked offshore data in tables with heatmap.
+            </div>
+          </a>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="sponsors">
+        <span class="logo-pill">Sponsor One</span>
+        <span class="logo-pill">Sponsor Two</span>
+        <span class="logo-pill">Sponsor Three</span>
+      </div>
+      Data from the ICIJ Offshore Leaks Database. See
+      <a
+        href="https://offshoreleaks.icij.org/pages/database"
+        target="_blank"
+        rel="noreferrer"
+        >source</a
+      >
+      for license and attribution.
+    </footer>
+  </body>
+</html>

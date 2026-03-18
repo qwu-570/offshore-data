@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ICIJ API Search</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header>
+      <h1>ICIJ API Search</h1>
+      <nav>
+        <a href="/">Home</a>
+        <a class="active" href="icij.html">ICIJ API Search</a>
+        <a href="local.html">Linked Officer Search</a>
+        <a href="tabular.html">Tabular Data</a>
+      </nav>
+      <p class="intro1">
+        Use this page when you want the latest results directly from the public
+        <a href="https://offshoreleaks.icij.org/pages/about">ICIJ API</a>.
+      </p>
+      <ol class="intro2">
+        <li>Enter a keyword for company names,</li>
+        <li>
+          Choose a dataset (default: Offshore leaks) and a type (Entities,
+          Officers, or both), and click Search.
+        </li>
+        <li>
+          Select a match to load linked nodes (officers, addresses,
+          intermediaries).
+        </li>
+      </ol>
+    </header>
+
+    <main>
+      <section class="id_search_toolbar">
+        <input
+          id="nameFilter"
+          type="text"
+          placeholder="Search company name (e.g., Acme Ltd)"
+        />
+        <select id="datasetSelect">
+          <option value="offshore-leaks" selected>Offshore Leaks</option>
+          <option value="panama-papers">Panama Papers</option>
+          <option value="paradise-papers">Paradise Papers</option>
+          <option value="pandora-papers">Pandora Papers</option>
+          <option value="bahamas-leaks">Bahamas Leaks</option>
+        </select>
+        <select id="typeSelect" class="tall_input">
+          <option value="" selected>All types</option>
+          <option value="entity">Entities</option>
+          <option value="officer">Officers</option>
+        </select>
+
+        <button id="searchBtn">Search</button>
+        <button id="resetBtn" class="secondary">Reset</button>
+
+        <span class="status" id="status">Loading...</span>
+      </section>
+      <section class="name_search_results">
+        <h2>Matches</h2>
+        <div id="matches" class="list scroll_5"></div>
+      </section>
+      <section class="name_search_results">
+        <h2>Linked Nodes</h2>
+        <div id="linked" class="list"></div>
+      </section>
+      <section id="empty" class="empty" hidden>No results found.</section>
+    </main>
+    <footer>
+      <div class="sponsors">
+        <span class="logo-pill">Sponsor One</span>
+        <span class="logo-pill">Sponsor Two</span>
+        <span class="logo-pill">Sponsor Three</span>
+      </div>
+      Data from the ICIJ Offshore Leaks Database. See
+      <a
+        href="https://offshoreleaks.icij.org/pages/database"
+        target="_blank"
+        rel="noreferrer"
+        >source</a
+      >
+      for license and attribution.
+    </footer>
+    <script src="/icij.js"></script>
+  </body>
+</html>

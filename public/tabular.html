@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Aggregated Offshore Data by Country</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Aggregated Offshore Data by Country</h1>
+      <nav>
+        <a href="/">Home</a>
+        <a href="icij.html">ICIJ API Search</a>
+        <a href="local.html">Aggregated API</a>
+        <a class="active" href="tabular.html">Tabular Data</a>
+      </nav>
+      <p class="intro1">
+        Search officers, companies or jurisdiction by country, view aggregated
+        data table for easy scanning and export.
+      </p>
+      <ol class="intro2">
+        <li>
+          Switch between officer country, jurisdiction, and company country
+          searches;
+        </li>
+        <li>Select a country/region of interest;</li>
+        <li>Your aggregated results should be listed as a table；</li>
+        <li>
+          In addition to default Pivot view, Table or Total views are also
+          availible.
+        </li>
+      </ol>
+    </header>
+
+    <main>
+      <section class="name_search_results officer_box">
+        <h2>Search Mode</h2>
+        <div class="tab_row">
+          <button id="tabOfficer" class="tab_btn active" type="button">
+            Officer Country Search
+          </button>
+          <button id="tabJurisdiction" class="tab_btn" type="button">
+            Jurisdiction Search
+          </button>
+          <button id="tabCompanyCountry" class="tab_btn" type="button">
+            Company Country Search
+          </button>
+        </div>
+        <div class="list officer_row">
+          <select id="officerCountryCode" class="tall_input">
+            <option value="" selected>Select Officer Country</option>
+          </select>
+          <select id="jurisdictionSelect" class="tall_input" hidden>
+            <option value="" selected>Select Jurisdiction</option>
+          </select>
+          <select id="companyCountrySelect" class="tall_input" hidden>
+            <option value="" selected>Select Company Country</option>
+          </select>
+          <div>
+            <button id="officerSearchBtn" class="primary">Search</button>
+            <button id="officerResetBtn" class="secondary">Reset</button>
+            <span id="officerCount" class="status">0 results</span>
+          </div>
+        </div>
+        <label class="toggle_row">
+          <span class="toggle_label">View as:</span>
+          <div class="view_group" role="group" aria-label="View options">
+            <button
+              id="viewPivot"
+              class="view_btn active"
+              type="button"
+              data-view="pivot"
+            >
+              Pivot
+            </button>
+            <button
+              id="viewTable"
+              class="view_btn"
+              type="button"
+              data-view="table"
+            >
+              Table
+            </button>
+            <button
+              id="viewTotals"
+              class="view_btn"
+              type="button"
+              data-view="totals"
+            >
+              Totals
+            </button>
+          </div>
+        </label>
+      </section>
+
+      <section class="name_search_results">
+        <div class="table_header">
+          <h2 id="tableTitle">Pivot Table</h2>
+          <button id="downloadTable" class="secondary">Download CSV</button>
+        </div>
+        <div class="table_wrap">
+          <table class="data_table" id="countsTable">
+            <thead>
+              <tr id="countsHeaderRow"></tr>
+            </thead>
+            <tbody id="countsTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="sponsors">
+        <span class="logo-pill">Sponsor One</span>
+        <span class="logo-pill">Sponsor Two</span>
+        <span class="logo-pill">Sponsor Three</span>
+      </div>
+      Data from the ICIJ Offshore Leaks Database. See
+      <a
+        href="https://offshoreleaks.icij.org/pages/database"
+        target="_blank"
+        rel="noreferrer"
+        >source</a
+      >
+      for license and attribution.
+    </footer>
+    <script src="/country-names.js"></script>
+    <script src="/tabular.js"></script>
+  </body>
+</html>
